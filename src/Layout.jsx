@@ -4,6 +4,7 @@ import { createPageUrl } from "@/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import DisplayModeToggle from "@/components/DisplayModeToggle";
 
 const navLinks = [
   { name: "Home", page: "Home" },
@@ -82,7 +83,11 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
               className={`lg:hidden p-2 ${textColor}`}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -97,6 +102,7 @@ export default function Layout({ children, currentPageName }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
+              id="mobile-menu"
               className="lg:hidden bg-white border-t"
             >
               <div className="container mx-auto px-6 py-6">
@@ -117,6 +123,7 @@ export default function Layout({ children, currentPageName }) {
                       Get Started
                     </Button>
                   </Link>
+                  <DisplayModeToggle className="self-center text-gray-600 hover:text-black px-2" />
                 </nav>
               </div>
             </motion.div>
@@ -184,9 +191,10 @@ export default function Layout({ children, currentPageName }) {
             <p className="text-gray-500 text-sm">
               © 2024 EasyWorkShop. All rights reserved.
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
               <a href="#" className="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
               <a href="#" className="text-gray-500 hover:text-white text-sm transition-colors">Terms of Service</a>
+              <DisplayModeToggle className="text-gray-500 hover:text-white" />
             </div>
           </div>
         </div>
