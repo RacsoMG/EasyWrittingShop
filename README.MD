@@ -49,9 +49,21 @@ EasyWorkShop provides high-quality analytical and investigative research support
 ## Project Structure
 
 - `src/components`: Reusable UI components.
-- `src/pages`: Application pages (Home, Services, Projects, Contact, Admin).
-- `src/lib/local-data.js`: Standalone data persistence layer using LocalStorage.
+- `src/pages`: Application pages (Home, Services, Projects, Contact).
+- `src/lib/local-data.js`: Static site content (services, projects, team). No database, no accounts.
+- `src/lib/contact-form.js`: Contact form validation and delivery to the company inbox.
 - `entities/`: Data schemas and initial seed data (CSV/SQL).
+
+## Contact Form
+
+The site is fully static and anonymous: no database, no user accounts. Contact submissions are
+validated in the browser (every field is required) and relayed by [FormSubmit](https://formsubmit.co)
+to `paretso@yahoo.com`.
+
+- **One-time activation:** the first submission sends an activation email to the inbox. Messages
+  are delivered only after its link is clicked.
+- **Hide the address (optional):** after activation FormSubmit offers a random alias. Set
+  `VITE_CONTACT_ENDPOINT=https://formsubmit.co/ajax/<alias>` at build time to use it.
 
 ## License
 

@@ -1,45 +1,36 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { getFeaturedProjects, replaceRetiredImages } from "@/lib/local-data";
+import { getFeaturedProjects, getProjects, getServices } from "@/lib/local-data";
 
-const RETIRED_URL = "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80";
-const REPLACEMENT_URL = "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=800&q=80";
-const STORAGE_KEY = "easyworkshop_content";
-
-describe("replaceRetiredImages", () => {
-  it("swaps a retired image URL for its replacement", () => {
-    const [project] = replaceRetiredImages([{ id: "p1", image_url: RETIRED_URL }]);
-
-    expect(project).toEqual({ id: "p1", image_url: REPLACEMENT_URL });
-  });
-
-  it("leaves other image URLs untouched", () => {
-    const projects = [{ id: "p2", image_url: "https://example.com/custom.jpg" }];
-
-    expect(replaceRetiredImages(projects)).toEqual(projects);
-  });
-});
-
-describe("getFeaturedProjects", () => {
+describe("static site content", () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
 
-  it("gives the CBT study a working image and descriptive alt text on first visit", async () => {
+  it("returns only active services in display order", async () => {
+    const services = await getServices();
+
+    expect(services.length).toBeGreaterThan(0);
+    expect(services.every((service) => service.is_active)).toBe(true);
+    expect(services.map((service) => service.order)).toEqual(
+      [...services.map((service) => service.order)].sort((a, b) => a - b),
+    );
+  });
+
+  it("gives the CBT study a working image and descriptive alt text", async () => {
     const projects = await getFeaturedProjects();
     const cbtStudy = projects.find((project) => project.title === "Clinical Psychology: CBT Outcomes Study");
 
-    expect(cbtStudy.image_url).toBe(REPLACEMENT_URL);
+    expect(cbtStudy.image_url).toBe("https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=800&q=80");
     expect(cbtStudy.image_alt).toMatch(/cognitive behavioral therapy/i);
   });
 
-  it("repairs the retired URL in previously persisted data", async () => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      projects: [{ id: "p1", title: "Stored", image_url: RETIRED_URL, is_active: true, is_featured: true }],
-    }));
+  it("never reads from or writes to the visitor's browser storage", async () => {
+    window.localStorage.setItem("easyworkshop_content", JSON.stringify({ projects: [{ title: "Injected" }] }));
 
-    const [stored] = await getFeaturedProjects();
+    const projects = await getProjects();
 
-    expect(stored.image_url).toBe(REPLACEMENT_URL);
+    expect(projects.some((project) => project.title === "Injected")).toBe(false);
+    expect(window.localStorage.length).toBe(1);
   });
 });

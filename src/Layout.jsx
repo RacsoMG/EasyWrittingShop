@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DisplayModeToggle from "@/components/DisplayModeToggle";
+import { COMPANY_CONTACT_EMAIL } from "@/lib/contact-form";
 
 const navLinks = [
   { name: "Home", page: "Home" },
@@ -65,7 +66,7 @@ export default function Layout({ children, currentPageName }) {
               ))}
             </nav>
 
-            {/* CTA & Admin */}
+            {/* CTA */}
             <div className="hidden lg:flex items-center gap-4">
               <Link to={createPageUrl("Contact")}>
                 <Button 
@@ -181,7 +182,7 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold mb-4">Contact</h4>
               <div className="flex flex-col gap-2 text-gray-400 text-sm">
-                <span>contact@easyworkshop.com</span>
+                <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="hover:text-white transition-colors">{COMPANY_CONTACT_EMAIL}</a>
               </div>
             </div>
           </div>

@@ -1,5 +1,3 @@
-const STORAGE_KEY = 'easyworkshop_content';
-
 const defaultServices = [
   {
     id: '699bb5f457808fcd987f1008',
@@ -178,126 +176,27 @@ const defaultState = {
   teamMembers: defaultTeamMembers,
 };
 
-// Unsplash removed these photos (they now return 404). Visitors who loaded the site earlier
-// still hold the old seed URLs in localStorage, so swap them on read.
-const RETIRED_IMAGE_URLS = {
-  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80':
-    'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=800&q=80',
-};
-
-export const replaceRetiredImages = (projects) => projects.map((project) => {
-  const replacementUrl = RETIRED_IMAGE_URLS[project.image_url];
-  return replacementUrl ? { ...project, image_url: replacementUrl } : project;
-});
-
-const isBrowser = typeof window !== 'undefined';
-
-const readState = () => {
-  if (!isBrowser) {
-    return { ...defaultState };
-  }
-
-  try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    if (!value) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
-      return { ...defaultState };
-    }
-    const stored = JSON.parse(value);
-    return {
-      services: Array.isArray(stored.services) ? stored.services : defaultServices,
-      projects: Array.isArray(stored.projects) ? replaceRetiredImages(stored.projects) : defaultProjects,
-      teamMembers: Array.isArray(stored.teamMembers) ? stored.teamMembers : defaultTeamMembers,
-    };
-  } catch (error) {
-    return { ...defaultState };
-  }
-};
-
-const writeState = (state) => {
-  if (!isBrowser) return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (error) {
-    // ignore write failures in private mode
-  }
-};
-
-const ensureState = () => {
-  const state = readState();
-  if (!isBrowser) return state;
-  writeState(state);
-  return state;
-};
-
 const sortByOrder = (items) => [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-const createRecord = (key, data) => {
-  const state = ensureState();
-  const id = `${key}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const record = { id, ...data };
-  state[key] = [record, ...(state[key] || [])];
-  writeState(state);
-  return record;
-};
+// Content is static and bundled with the site: there is no database and nothing is stored
+// in the visitor's browser. Getters stay async so pages keep their React Query wiring.
+export const getServices = async () => sortByOrder(defaultState.services.filter((service) => service.is_active));
 
-const updateRecord = (key, id, data) => {
-  const state = ensureState();
-  state[key] = (state[key] || []).map((item) => item.id === id ? { ...item, ...data } : item);
-  writeState(state);
-  return state[key].find((item) => item.id === id);
-};
+export const getProjects = async () =>
+  [...defaultState.projects].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
-const deleteRecord = (key, id) => {
-  const state = ensureState();
-  state[key] = (state[key] || []).filter((item) => item.id !== id);
-  writeState(state);
-  return id;
-};
-
-export const getServices = async () => {
-  const { services } = ensureState();
-  return sortByOrder(services.filter((service) => service.is_active));
-};
-
-export const getAllServices = async () => {
-  const { services } = ensureState();
-  return sortByOrder(services);
-};
-
-export const createService = async (service) => createRecord('services', service);
-export const updateService = async ({ id, data }) => updateRecord('services', id, data);
-export const deleteService = async (id) => deleteRecord('services', id);
-
-export const getProjects = async () => {
-  const { projects } = ensureState();
-  return [...projects].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
-};
-
-export const getFeaturedProjects = async () => {
-  const { projects } = ensureState();
-  return projects
+export const getFeaturedProjects = async () =>
+  defaultState.projects
     .filter((project) => project.is_active && project.is_featured)
     .sort((a, b) => (b.order ?? 0) - (a.order ?? 0));
-};
 
 export const getProjectPreview = async (limit = 3) => {
   const featured = await getFeaturedProjects();
   return featured.slice(0, limit);
 };
 
-export const createProject = async (project) => createRecord('projects', project);
-export const updateProject = async ({ id, data }) => updateRecord('projects', id, data);
-export const deleteProject = async (id) => deleteRecord('projects', id);
-
-export const getTeamMembers = async () => {
-  const { teamMembers } = ensureState();
-  return sortByOrder(teamMembers.filter((member) => member.is_active));
-};
-
-export const createTeamMember = async (member) => createRecord('teamMembers', member);
-export const updateTeamMember = async ({ id, data }) => updateRecord('teamMembers', id, data);
-export const deleteTeamMember = async (id) => deleteRecord('teamMembers', id);
+export const getTeamMembers = async () =>
+  sortByOrder(defaultState.teamMembers.filter((member) => member.is_active));
 
 export const getPreviewServices = async (limit = 6) => {
   const services = await getServices();

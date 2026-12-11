@@ -1,20 +1,31 @@
-# Desktop Version mode on mobile
+# Remove Admin/auth, static content, real validated contact form
 
-- [x] Audit: layout switching = Tailwind breakpoints vs `width=device-width` viewport; no display-mode concept
-- [x] `src/lib/display-mode.js` — mode state, storage (fault tolerant), viewport apply
-- [x] Inline pre-paint script in `index.html` restores saved mode (no flash)
-- [x] `useDisplayMode` hook + `DisplayModeToggle` component
-- [x] Toggle in mobile menu + footer; hamburger a11y attrs (aria-label/expanded/controls)
-- [x] Unit tests (`src/lib/display-mode.test.js`)
-- [x] E2E in real Chrome (playwright-core, scratchpad script): 100/100 checks
+Decision (user, 2026-12-11): no database, no accounts, fully anonymous site.
+Contact submissions must reach paretso@yahoo.com; every field validated and compulsory.
+
+- [x] Delete Admin page + dead auth code: `pages/Admin.jsx`, `lib/AuthContext.jsx`,
+      `components/ProtectedRoute.jsx`, `components/UserNotRegisteredError.jsx`, `lib/app-params.js`,
+      `api/apiClient.js` (logs bodies), `lib/NavigationTracker.jsx`; unregister in `pages.config.js`
+- [x] `lib/local-data.js` → read-only static content (no localStorage, no create/update/delete)
+- [x] `lib/contact-form.js`: zod schema (all fields required), honeypot, FormSubmit AJAX sender
+      to paretso@yahoo.com, single `COMPANY_CONTACT_EMAIL` constant
+- [x] Contact page: inline per-field errors (aria-invalid/describedby), honest success/failure toasts
+- [x] Mount Sonner `<Toaster>` (toasts never rendered before)
+- [x] Show company email (constant) in Contact, ContactCTA, footer
+- [x] Tests: schema + sender (mocked fetch) + static content; lint, typecheck, build, test
+- [x] README update
 
 ## Review
-Desktop mode pins viewport to `width=1280` (same mechanism as browser "Request desktop site"),
-so every media query, `innerWidth` and `matchMedia` see desktop width → genuine desktop layout,
-no duplicated CSS, zoom preserved. Switching reloads once for clean zoom state.
+- Deleted 7 files (Admin page, mock auth, dead API stub). `/Admin` now 404s; bundle has no admin/auth code.
+- Content is static (`local-data.js`): no localStorage reads/writes, no CRUD.
+- Contact form: zod schema, 6 required fields (name, email, phone, level, service, message),
+  inline errors with aria-invalid/describedby, focus first error, honeypot, success toast only
+  after relay confirms; failure toast keeps the form filled.
+- Sonner `<Toaster>` mounted: toasts were previously never rendered.
+- Verified: 51 unit tests, lint, typecheck, build; Chrome E2E 15/15 (relay intercepted, no real mail sent).
 
-Limitations:
-- Desktop browsers ignore viewport meta: on a narrow desktop window desktop mode has no effect
-  (toggle stays visible to revert). Target is touch devices, where it works.
-- `min-h-screen` sections become tall in portrait desktop mode (viewport height scales with
-  1280 width) — identical to native "Request desktop site" behaviour.
+Follow-ups:
+- Inbox owner must click FormSubmit activation email after first real submission.
+- Address is visible in the JS bundle; use FormSubmit alias via VITE_CONTACT_ENDPOINT to hide it.
+- When adding CSP: `connect-src https://formsubmit.co`.
+- `entities/` (SQL/CSV with PII + plaintext seed passwords) is now unused; delete + purge history.

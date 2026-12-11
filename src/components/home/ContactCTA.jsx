@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import Lazy3DBackdrop from "@/components/home/Lazy3DBackdrop";
+import { COMPANY_CONTACT_EMAIL } from "@/lib/contact-form";
 
 export default function ContactCTA() {
   return (
@@ -59,7 +60,7 @@ export default function ContactCTA() {
                 <Mail className="w-6 h-6 text-white" />
               </div>
               <p className="text-gray-400 text-sm mb-1">Email Us</p>
-              <p className="text-white font-medium">contact@easyworkshop.com</p>
+              <a href={`mailto:${COMPANY_CONTACT_EMAIL}`} className="text-white font-medium hover:text-gray-300 transition-colors">{COMPANY_CONTACT_EMAIL}</a>
             </motion.div>
           </div>
         </motion.div>
