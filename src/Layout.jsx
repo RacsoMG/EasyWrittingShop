@@ -6,6 +6,7 @@ import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DisplayModeToggle from "@/components/DisplayModeToggle";
 import { COMPANY_CONTACT_EMAIL } from "@/lib/contact-form";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const navLinks = [
   { name: "Home", page: "Home" },
@@ -18,6 +19,7 @@ export default function Layout({ children, currentPageName }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  usePageMeta(currentPageName);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -190,11 +192,10 @@ export default function Layout({ children, currentPageName }) {
           {/* Bottom */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">
-              © 2024 EasyWorkShop. All rights reserved.
+              © {new Date().getFullYear()} EasyWorkShop. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
-              <a href="#" className="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
-              <a href="#" className="text-gray-500 hover:text-white text-sm transition-colors">Terms of Service</a>
+              <Link to={createPageUrl("Privacy")} className="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</Link>
               <DisplayModeToggle className="text-gray-500 hover:text-white" />
             </div>
           </div>

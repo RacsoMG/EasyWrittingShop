@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, Linkedin, Twitter, Facebook, Instagram } from "lucide-react";
+import { Mail, Send } from "lucide-react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,13 +21,6 @@ import {
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: COMPANY_CONTACT_EMAIL, href: `mailto:${COMPANY_CONTACT_EMAIL}` }
-];
-
-const socialLinks = [
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/company/easyworkshop" },
-  { icon: Twitter, label: "Twitter", href: "https://twitter.com/easyworkshop" },
-  { icon: Facebook, label: "Facebook", href: "https://facebook.com/easyworkshop" },
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com/easyworkshop" }
 ];
 
 /** Shows a field's validation message and links it to the control for screen readers. */
@@ -126,7 +121,7 @@ export default function Contact() {
             >
               <h2 className="text-3xl font-bold text-black mb-8">Get in Touch</h2>
               
-              <div className="space-y-6 mb-12">
+              <div className="space-y-6">
                 {contactInfo.map((item, index) => (
                   <motion.div
                     key={item.label}
@@ -151,24 +146,6 @@ export default function Contact() {
                     </div>
                   </motion.div>
                 ))}
-              </div>
-
-              {/* Social Links */}
-              <div>
-                <h3 className="text-lg font-bold text-black mb-4">Follow Us</h3>
-                <div className="flex gap-4">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 bg-black hover:bg-gray-800 rounded-xl flex items-center justify-center transition-colors"
-                    >
-                      <social.icon className="w-5 h-5 text-white" />
-                    </a>
-                  ))}
-                </div>
               </div>
             </motion.div>
 
@@ -310,6 +287,14 @@ export default function Contact() {
                     />
                     <FieldError id="message-error" message={errors.message} />
                   </div>
+
+                  <p className="text-sm text-gray-500">
+                    We use your details only to answer your request. See our{" "}
+                    <Link to={createPageUrl("Privacy")} className="underline hover:text-black">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
 
                   <Button
                     type="submit"

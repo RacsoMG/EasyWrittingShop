@@ -8,7 +8,7 @@
  * with no duplicated CSS — the same mechanism a mobile browser's "Request desktop site"
  * uses. Pinch-zoom stays enabled.
  *
- * The inline script in index.html applies the stored mode before first paint to avoid a
+ * public/display-mode-init.js applies the stored mode before first paint to avoid a
  * mobile→desktop flash. Keep STORAGE_KEY, DESKTOP_VIEWPORT_WIDTH and the viewport
  * strings in sync with that script.
  */

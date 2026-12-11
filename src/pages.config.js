@@ -51,6 +51,7 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
 import __Layout from './Layout.jsx';
 
 
@@ -59,6 +60,7 @@ export const PAGES = {
     "Services": Services,
     "Projects": Projects,
     "Contact": Contact,
+    "Privacy": Privacy,
 }
 
 export const pagesConfig = {

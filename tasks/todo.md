@@ -1,31 +1,36 @@
-# Remove Admin/auth, static content, real validated contact form
+# Launch prep (Vercel)
 
-Decision (user, 2026-12-11): no database, no accounts, fully anonymous site.
-Contact submissions must reach paretso@yahoo.com; every field validated and compulsory.
+Decisions (user, 2026-12-11): name = EasyWorkShop only; remove social links; host = Vercel;
+write a basic privacy policy.
 
-- [x] Delete Admin page + dead auth code: `pages/Admin.jsx`, `lib/AuthContext.jsx`,
-      `components/ProtectedRoute.jsx`, `components/UserNotRegisteredError.jsx`, `lib/app-params.js`,
-      `api/apiClient.js` (logs bodies), `lib/NavigationTracker.jsx`; unregister in `pages.config.js`
-- [x] `lib/local-data.js` → read-only static content (no localStorage, no create/update/delete)
-- [x] `lib/contact-form.js`: zod schema (all fields required), honeypot, FormSubmit AJAX sender
-      to paretso@yahoo.com, single `COMPANY_CONTACT_EMAIL` constant
-- [x] Contact page: inline per-field errors (aria-invalid/describedby), honest success/failure toasts
-- [x] Mount Sonner `<Toaster>` (toasts never rendered before)
-- [x] Show company email (constant) in Contact, ContactCTA, footer
-- [x] Tests: schema + sender (mocked fetch) + static content; lint, typecheck, build, test
-- [x] README update
+- [x] Brand: every "EasyWrittingShop" → "EasyWorkShop" (title, meta, manifest)
+- [x] Remove social links (Contact page)
+- [x] `public/`: favicon.svg, apple-touch-icon.png, icons, site.webmanifest, og-image.png
+- [x] Move pre-paint display-mode script to `public/display-mode-init.js` (CSP without hashes; fixes mojibake)
+- [x] SEO: description, Open Graph/Twitter, canonical, theme-color; per-page title/description/canonical
+- [x] robots.txt + sitemap.xml generated at build from site URL (SITE_URL or Vercel production URL)
+- [x] Lowercase canonical URLs; legacy PascalCase still resolve
+- [x] `vercel.json`: SPA rewrite, security headers + CSP (connect-src formsubmit.co), asset caching
+- [x] 3D chunk: stop eager modulepreload
+- [x] Privacy page + footer link + notice under contact form
+- [x] Delete `entities/` (PII + plaintext passwords); history purge = separate, needs confirmation
+- [x] Verify: tests, lint, typecheck, build, Chrome E2E against `vite preview` with headers
 
 ## Review
-- Deleted 7 files (Admin page, mock auth, dead API stub). `/Admin` now 404s; bundle has no admin/auth code.
-- Content is static (`local-data.js`): no localStorage reads/writes, no CRUD.
-- Contact form: zod schema, 6 required fields (name, email, phone, level, service, message),
-  inline errors with aria-invalid/describedby, focus first error, honeypot, success toast only
-  after relay confirms; failure toast keeps the form filled.
-- Sonner `<Toaster>` mounted: toasts were previously never rendered.
-- Verified: 51 unit tests, lint, typecheck, build; Chrome E2E 15/15 (relay intercepted, no real mail sent).
+- Brand: only "EasyWorkShop"; titles/descriptions single-sourced in `src/lib/site-meta.js`
+  (index.html placeholders filled at build, per-page meta via `usePageMeta`).
+- URLs: canonical lowercase (`/services`, Home = `/`); `/Services` still resolves (router is case-insensitive).
+- `vercel.json`: SPA rewrite, CSP/HSTS/nosniff/frame DENY/Referrer/Permissions/COOP, immutable `/assets`.
+  `vite preview` serves the same headers, so CSP breakage shows locally.
+- 3D chunk: removed `manualChunks`; it pulled shared deps into the three chunk, forcing an eager
+  ~950 KB modulepreload. Now loads lazily after the main bundle.
+- Privacy page `/privacy`, footer link (dead "Terms of Service" `#` link removed), notice under form.
+- `entities/` deleted from the working tree (still in git history).
+- Verified: 55 unit tests, lint, typecheck, build; Chrome E2E 27/27 under production CSP
+  (all pages, legacy URL, contact submit, static files, mobile desktop-mode).
 
 Follow-ups:
-- Inbox owner must click FormSubmit activation email after first real submission.
-- Address is visible in the JS bundle; use FormSubmit alias via VITE_CONTACT_ENDPOINT to hide it.
-- When adding CSP: `connect-src https://formsubmit.co`.
-- `entities/` (SQL/CSV with PII + plaintext seed passwords) is now unused; delete + purge history.
+- Set `SITE_URL` in Vercel once a custom domain exists.
+- Purge `entities/` + seed passwords/PII from git history (force-push; needs explicit OK).
+- Privacy text is a basic template, not legal advice; review before relying on it.
+- Remaining from audit: unused deps + npm audit, error boundary, 404 inside layout, CI, coverage tool.

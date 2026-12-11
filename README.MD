@@ -52,7 +52,19 @@ EasyWorkShop provides high-quality analytical and investigative research support
 - `src/pages`: Application pages (Home, Services, Projects, Contact).
 - `src/lib/local-data.js`: Static site content (services, projects, team). No database, no accounts.
 - `src/lib/contact-form.js`: Contact form validation and delivery to the company inbox.
-- `entities/`: Data schemas and initial seed data (CSV/SQL).
+- `src/pages/Privacy.jsx`: Privacy policy.
+- `public/`: Favicon, app icons, web manifest, social preview image.
+
+## Deployment (Vercel)
+
+Import the repository in Vercel; `vercel.json` already sets the build, the SPA fallback,
+security headers (CSP, HSTS, ...) and long-term caching for hashed assets.
+
+- **Site URL:** canonical links, Open Graph tags, `robots.txt` and `sitemap.xml` use Vercel's
+  production domain automatically. After adding a custom domain, set the environment variable
+  `SITE_URL=https://your-domain.com` and redeploy.
+- **Local check of production headers:** `npm run build && npm run preview` serves the same CSP.
+  If you add a third-party script, image host or API, extend the CSP in `vercel.json`.
 
 ## Contact Form
 
@@ -67,4 +79,4 @@ to `paretso@yahoo.com`.
 
 ## License
 
-Copyright © 2024 EasyWorkShop. All rights reserved.
+Copyright © 2026 EasyWorkShop. All rights reserved.

@@ -2,27 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      // Apply a saved "desktop" display mode before first paint (no mobile→desktop flash).
-      // Mirrors src/lib/display-mode.js — keep the key and viewport width in sync.
-      (function () {
-        var mode = 'auto';
-        try {
-          if (localStorage.getItem('ews-display-mode') === 'desktop') mode = 'desktop';
-        } catch (e) {
-          // Storage blocked: stay in automatic responsive mode.
-        }
-        if (mode === 'desktop') {
-          document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
-        }
-        document.documentElement.setAttribute('data-display-mode', mode);
-      })();
-    </script>
-    <link rel="manifest" href="/manifest.json" />
-    <title>EasyWrittingShop</title>
+    <script src="/display-mode-init.js"></script>
+    <title>__SITE_TITLE__</title>
+    <meta name="description" content="__SITE_DESCRIPTION__" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EasyWorkShop" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="__SITE_TITLE__" />
+    <meta property="og:description" content="__SITE_DESCRIPTION__" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EasyWorkShop: academic research and writing services" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__SITE_TITLE__" />
+    <meta name="twitter:description" content="__SITE_DESCRIPTION__" />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
   </head>
   <body>
     <div id="root"></div>
