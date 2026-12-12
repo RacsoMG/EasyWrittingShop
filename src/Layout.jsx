@@ -47,7 +47,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Logo */}
             <Link to={createPageUrl("Home")} className="flex items-center">
               <span className={`text-2xl font-bold transition-colors ${logoColor}`}>
-                Easy<span className="font-light">WorkShop</span>
+                Easy<span className="font-light">WritingShop</span>
               </span>
             </Link>
 
@@ -144,7 +144,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand */}
             <div className="md:col-span-1">
               <span className="text-2xl font-bold">
-                Easy<span className="font-light">WorkShop</span>
+                Easy<span className="font-light">WritingShop</span>
               </span>
               <p className="text-gray-400 mt-4 text-sm leading-relaxed">
                 Your trusted partner for academic excellence. Expert research solutions 

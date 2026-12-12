@@ -55,6 +55,9 @@ Thumbs.db
 .cache
 .eslintcache
 
+# Local screenshots (never commit)
+screenshots/
+
 # claude
 .claude/
 .claude/*

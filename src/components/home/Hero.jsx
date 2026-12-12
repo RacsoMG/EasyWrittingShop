@@ -35,7 +35,7 @@ export default function Hero() {
             <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
               Easy
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">
-                WorkShop
+                WritingShop
               </span>
             </h1>
 
