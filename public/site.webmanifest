@@ -1,6 +1,6 @@
 {
-  "name": "EasyWorkShop",
-  "short_name": "EasyWorkShop",
+  "name": "EasyWritingShop",
+  "short_name": "EasyWritingShop",
   "description": "Academic research and writing services for college, undergraduate and postgraduate students.",
   "start_url": "/",
   "display": "standalone",

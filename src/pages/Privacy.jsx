@@ -15,7 +15,7 @@ const sections = [
     title: "1. Who we are",
     body: (
       <p>
-        EasyWorkShop provides academic research and writing support. We are responsible for the
+        EasyWritingShop provides academic research and writing support. We are responsible for the
         personal data described in this policy. You can reach us at <EmailLink />.
       </p>
     ),

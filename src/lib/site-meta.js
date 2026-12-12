@@ -4,7 +4,7 @@
  * Kept free of browser and Vite APIs so the build config can import it.
  */
 
-export const SITE_NAME = 'EasyWorkShop';
+export const SITE_NAME = 'EasyWritingShop';
 
 export const DEFAULT_DESCRIPTION =
   'Professional research and academic writing support for college, undergraduate and ' +
@@ -40,7 +40,7 @@ export const PAGE_META = {
   Privacy: {
     path: '/privacy',
     title: `Privacy Policy | ${SITE_NAME}`,
-    description: 'How EasyWorkShop handles the personal data you send through the contact form.',
+    description: 'How EasyWritingShop handles the personal data you send through the contact form.',
   },
 };
 

@@ -192,7 +192,7 @@ export default function Layout({ children, currentPageName }) {
           {/* Bottom */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">
-              © {new Date().getFullYear()} EasyWorkShop. All rights reserved.
+              © {new Date().getFullYear()} EasyWritingShop. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
               <Link to={createPageUrl("Privacy")} className="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</Link>

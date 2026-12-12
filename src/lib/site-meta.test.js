@@ -12,9 +12,9 @@ describe("site metadata", () => {
     }
   });
 
-  it("uses the EasyWorkShop brand in every title", () => {
+  it("uses the EasyWritingShop brand in every title", () => {
     for (const meta of Object.values(PAGE_META)) {
-      expect(meta.title).toContain("EasyWorkShop");
+      expect(meta.title).toContain("EasyWritingShop");
       expect(meta.description.length).toBeGreaterThan(50);
       expect(meta.description.length).toBeLessThanOrEqual(160);
     }

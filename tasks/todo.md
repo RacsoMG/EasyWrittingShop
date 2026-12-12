@@ -1,6 +1,6 @@
 # Launch prep (Vercel)
 
-Decisions (user, 2026-12-11): name = EasyWorkShop only; remove social links; host = Vercel;
+Decisions (user, 2026-12-11): name = EasyWorkShop only (superseded 2026-12-12: name = EasyWritingShop, to match the site URL); remove social links; host = Vercel;
 write a basic privacy policy.
 
 - [x] Brand: every "EasyWrittingShop" → "EasyWorkShop" (title, meta, manifest)
@@ -17,7 +17,7 @@ write a basic privacy policy.
 - [x] Verify: tests, lint, typecheck, build, Chrome E2E against `vite preview` with headers
 
 ## Review
-- Brand: only "EasyWorkShop"; titles/descriptions single-sourced in `src/lib/site-meta.js`
+- Brand: only "EasyWritingShop"; titles/descriptions single-sourced in `src/lib/site-meta.js`
   (index.html placeholders filled at build, per-page meta via `usePageMeta`).
 - URLs: canonical lowercase (`/services`, Home = `/`); `/Services` still resolves (router is case-insensitive).
 - `vercel.json`: SPA rewrite, CSP/HSTS/nosniff/frame DENY/Referrer/Permissions/COOP, immutable `/assets`.

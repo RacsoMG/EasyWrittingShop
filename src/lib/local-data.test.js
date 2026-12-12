@@ -26,7 +26,7 @@ describe("static site content", () => {
   });
 
   it("never reads from or writes to the visitor's browser storage", async () => {
-    window.localStorage.setItem("easyworkshop_content", JSON.stringify({ projects: [{ title: "Injected" }] }));
+    window.localStorage.setItem("easywritingshop_content", JSON.stringify({ projects: [{ title: "Injected" }] }));
 
     const projects = await getProjects();
 

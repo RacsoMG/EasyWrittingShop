@@ -1,10 +1,10 @@
-# EasyWorkShop
+# EasyWritingShop
 
 Professional research and academic writing services for college, undergraduate, and postgraduate students.
 
 ## Overview
 
-EasyWorkShop provides high-quality analytical and investigative research support across various fields, including economics, medicine, and psychology. Our team of experts is dedicated to supporting your academic success through rigorous methodology and comprehensive insights.
+EasyWritingShop provides high-quality analytical and investigative research support across various fields, including economics, medicine, and psychology. Our team of experts is dedicated to supporting your academic success through rigorous methodology and comprehensive insights.
 
 ## Key Services
 
@@ -79,4 +79,4 @@ to `paretso@yahoo.com`.
 
 ## License
 
-Copyright © 2026 EasyWorkShop. All rights reserved.
+Copyright © 2026 EasyWritingShop. All rights reserved.
